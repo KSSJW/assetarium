@@ -1,0 +1,23 @@
+name: Reset History
+
+on:
+  workflow_dispatch:
+
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Squash history into a single commit
+        run: |
+          BRANCH="${GITHUB_REF_NAME}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          NEW_COMMIT="$(git commit-tree "HEAD^{tree}" -m "chore: snapshot assets")"
+          git reset --soft "$NEW_COMMIT"
+          git push --force origin "HEAD:${BRANCH}"
