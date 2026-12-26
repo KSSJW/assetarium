@@ -2,7 +2,7 @@
 
 Static Resource Storage
 
-![Cover](https://raw.githubusercontent.com/KSSJW/assetarium/refs/heads/main/cover.webp)
+![Cover](https://cdn.jsdelivr.net/gh/KSSJW/assetarium@main/cover.webp)
 
 ## Notice
 
